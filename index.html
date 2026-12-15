@@ -791,7 +791,16 @@ nav {
   gap: 28px;
   align-items: stretch;
 }
-.card-avatar img.avatar-top { object-position: 48% 72%; transform: scale(1.5); transform-origin: 42% 30%; }
+.card-avatar img.avatar-top {
+  /* 小玉：用原圖 yu_xin.jpg（1045×1567）裁出 x124–867、y626–1245 這一塊，比例跟框一樣是 6:5，任何螢幕寬度裁切位置都相同 */
+  inset: auto;
+  left: -16.69%;
+  top: -101.13%;
+  width: 140.65%;
+  height: auto;
+  max-width: none;
+  object-fit: fill;
+}
 .bartender-card {
   background: var(--white);
   border-radius: 20px;
@@ -814,7 +823,7 @@ nav {
 .card-body { grid-area: body; }
 .card-works { grid-area: works; }
 .card-avatar {
-  height: 340px;
+  aspect-ratio: 6 / 5;
   background: var(--purple-light);
   position: relative;
   overflow: hidden;
@@ -1002,7 +1011,7 @@ nav {
 }
 
 @media (max-width: 640px) {
-  .card-avatar { height: 320px; }
+  .card-avatar { aspect-ratio: 6 / 5; }
   .card-body { padding: 24px; }
   .card-works { padding: 22px 20px 24px; }
   .card-works-grid { gap: 8px; }
