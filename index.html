@@ -531,18 +531,25 @@ nav {
   background: var(--cream);
 }
 .bartender-card-wrap {
-  max-width: 720px;
+  max-width: 1040px;
   margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
+.card-avatar img.avatar-top { object-position: 48% 72%; }
 .bartender-card {
   background: var(--white);
   border-radius: 20px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "avatar body"
-    "works  works";
+    "avatar"
+    "body"
+    "works";
   border: 1px solid var(--border);
   transition: transform .25s, box-shadow .25s;
 }
@@ -554,8 +561,7 @@ nav {
 .card-body { grid-area: body; }
 .card-works { grid-area: works; }
 .card-avatar {
-  height: 100%;
-  min-height: 320px;
+  height: 340px;
   background: var(--purple-light);
   position: relative;
   overflow: hidden;
@@ -608,6 +614,8 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-height: 58px;
+  align-content: flex-start;
 }
 .card-tag {
   font-size: 12px;
@@ -617,6 +625,7 @@ nav {
   padding: 4px 12px;
 }
 .card-license {
+  margin-bottom: 8px;
   margin-top: 4px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
@@ -634,8 +643,9 @@ nav {
 .card-ig {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: auto;
   font-size: 13px;
   color: var(--purple);
   transition: color .2s;
@@ -664,16 +674,46 @@ nav {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(14,14,14,0.15), transparent);
 }
+/* 作品輪播：一次兩張，整頁切換，不顯示捲軸 */
 .card-works-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.card-works-grid::-webkit-scrollbar { display: none; }
+.card-works-grid .card-work-item {
+  flex: 0 0 calc((100% - 12px) / 2);
+  scroll-snap-align: start;
+}
+.card-works-dots {
+  display: flex;
+  height: 6px;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.card-works-dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(14,14,14,0.18);
+  cursor: pointer;
+  transition: width .35s, background .35s;
+}
+.card-works-dots button.active {
+  width: 22px;
+  background: var(--purple);
 }
 .card-work-item {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   background: var(--white);
   cursor: pointer;
   margin: 0;
@@ -695,46 +735,244 @@ nav {
 
 .card-work-item figcaption {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 14px 12px;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -.2px;
   color: var(--white);
-  background: rgba(14,14,14,0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 4px 12px;
-  border-radius: 30px;
-  transform: translateY(4px);
-  opacity: 0;
-  transition: transform .35s, opacity .35s;
-}
-.card-work-item:hover figcaption {
-  transform: translateY(0);
-  opacity: 1;
+  background: linear-gradient(180deg, transparent 0%, rgba(14,14,14,0.65) 100%);
+  pointer-events: none;
 }
 
 @media (max-width: 640px) {
-  .bartender-card {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "avatar"
-      "body"
-      "works";
-  }
-  .card-avatar { min-height: 320px; }
+  .card-avatar { height: 320px; }
   .card-body { padding: 24px; }
   .card-works { padding: 22px 20px 24px; }
   .card-works-grid { gap: 8px; }
-  /* 手機上 caption 預設顯示，因為沒 hover */
-  .card-work-item figcaption {
-    transform: translateY(0);
-    opacity: 1;
-    font-size: 12px;
-    padding: 3px 10px;
-  }
+  .card-works-grid .card-work-item { flex-basis: calc((100% - 8px) / 2); }
+  .card-work-item figcaption { font-size: 14px; padding: 28px 10px 10px; }
+}
+
+@media (max-width: 860px) {
+  .bartender-card-wrap { grid-template-columns: 1fr; max-width: 520px; }
+}
+
+/* ===== CASE / 真實案例 ===== */
+.case-grid {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(26px, 4vw, 36px);
+}
+.case-card-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.case-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.quote-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(14,14,14,0.12);
+  font-size: 14px;
+}
+.quote-row small { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.quote-row .amt { white-space: nowrap; font-weight: 500; }
+.quote-row .amt.free { color: var(--green); }
+.quote-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 18px;
+}
+.quote-total span:first-child { font-size: 14px; color: var(--text-muted); }
+.quote-total .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--purple);
+  line-height: 1;
+}
+.case-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+.menu-list { list-style: none; counter-reset: menu; }
+.menu-list li {
+  counter-increment: menu;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(14,14,14,0.12);
+  font-size: 15px;
+}
+.menu-list li::before {
+  content: counter(menu, decimal-leading-zero);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--purple-soft);
+  width: 26px;
+}
+.menu-fav {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--gold);
+  background: var(--gold-light);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.menu-classic {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+/* 回饋卡放進案例格線時的樣式 */
+.case-grid .review-block {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+  padding: clamp(26px, 4vw, 36px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.case-grid .review-quote { font-size: 32px; margin: 14px 0 10px; }
+.case-grid .review-stats {
+  grid-template-columns: 1fr;
+  margin-top: 22px;
+  border-bottom: 0;
+}
+.case-grid .review-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  text-align: left;
+  border-bottom: 1px dashed rgba(14,14,14,0.12);
+}
+.case-grid .review-stat + .review-stat { border-left: 0; }
+.case-grid .review-stat-num { font-size: 26px; order: 2; white-space: nowrap; }
+.case-grid .review-stat-num span { font-size: 14px; }
+.case-grid .review-stat-label { margin-top: 0; font-size: 14px; }
+.case-grid .review-highlights { margin-top: auto; padding-top: 20px; flex-direction: column; align-items: stretch; gap: 8px; }
+.case-grid .review-chip { border-radius: 12px; text-align: left; }
+@media (max-width: 1080px) {
+  .case-grid { grid-template-columns: 1fr 1fr; }
+  .case-grid > .case-card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== REVIEWS / 客人回饋 ===== */
+.reviews-section {
+  background: var(--cream);
+  text-align: center;
+}
+.reviews-section .section-title { margin-left: auto; margin-right: auto; }
+.review-block {
+  max-width: 860px;
+  margin: 48px auto 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  box-shadow: 0 12px 32px rgba(14,14,14,0.05);
+}
+.review-stars {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 6px;
+}
+.review-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+  margin: 18px 0 14px;
+}
+.review-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.review-stats {
+  margin: 44px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.review-stat {
+  padding: 26px 12px;
+}
+.review-stat + .review-stat { border-left: 1px solid var(--border); }
+.review-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--purple);
+}
+.review-stat-num span { font-size: 18px; color: var(--text-light); }
+.review-stat-label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.review-stat-label small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-light);
+}
+.review-highlights {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.review-chip {
+  font-size: 13px;
+  background: var(--purple-light);
+  color: var(--text-muted);
+  border-radius: 20px;
+  padding: 6px 16px;
+}
+.review-chip b { color: var(--text); font-weight: 500; margin-left: 4px; }
+@media (max-width: 640px) {
+  .review-stats { grid-template-columns: 1fr; }
+  .review-stat + .review-stat { border-left: 0; border-top: 1px solid var(--border); }
+  .review-stat { padding: 20px 12px; }
 }
 
 /* ===== FLOW / 預約流程 ===== */
@@ -1443,6 +1681,7 @@ footer a:hover { color: var(--text); }
     <a href="#bartenders">調酒師</a>
     <a href="#flow">預約流程</a>
     <a href="#pricing">收費</a>
+    <a href="#case">真實案例</a>
     <a href="#tutoring">家教</a>
     <a href="#faq">常見問題</a>
     <a href="https://docs.google.com/forms/d/1vgNSUBKDCVEzarxXT2ssC7Zu1NKC98_5A5E573F1bps/viewform" target="_blank" rel="noopener">調酒師加入</a>
@@ -1499,7 +1738,7 @@ footer a:hover { color: var(--text); }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div class="trust-badge-text">
-        <strong>24 小時前取消免費</strong>
+        <strong>48 小時前取消免費</strong>
         <span>無風險預訂</span>
       </div>
     </div>
@@ -1641,6 +1880,74 @@ footer a:hover { color: var(--text); }
               <figcaption>Tea Pairing</figcaption>
             </figure>
           </div>
+          <div class="card-works-dots" aria-label="作品頁碼"></div>
+        </div>
+      </div>
+      <!-- ===== 小玉（作品名稱依照片暫定，可自行修改） ===== -->
+      <div class="bartender-card">
+        <div class="card-avatar">
+          <span class="card-avatar-fallback">王</span>
+          <img class="avatar-top" src="img/yu_xin.jpg" alt="王玉昕 小玉" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <span class="card-verified">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            已驗證
+          </span>
+          <div>
+            <div class="card-name">王玉昕 小玉</div>
+            <div class="card-role" style="margin-top:4px">5 年以上經驗</div>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag">創意特調</span>
+            <span class="card-tag">在地風味</span>
+            <span class="card-tag">茶調 Pairing</span>
+            <span class="card-tag">派對專屬</span>
+          </div>
+          <div class="card-license">
+            <div class="license-row">🏅 2025 The Art of Cocktail 調酒大賽 TOP12</div>
+            <div class="license-row">🏅 2024 The Art of Cocktail 城市綠洲 4th</div>
+            <div class="license-row">🏆 2023 TTL 台灣好威第二屆調酒比賽 大專組冠軍</div>
+            <div class="license-row">🏅 2023 The Bartender Society by Marie Brizard TOP6</div>
+          </div>
+          <a href="https://www.instagram.com/yu_xin0726/" target="_blank" rel="noopener" class="card-ig">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @yu_xin0726
+          </a>
+        </div>
+        <div class="card-works">
+          <div class="card-works-label">
+            <span class="card-works-line"></span>
+            <span>招牌作品 · Signature</span>
+            <span class="card-works-line"></span>
+          </div>
+          <div class="card-works-grid">
+            <figure class="card-work-item">
+              <img src="img/yu_work-01.jpg" alt="Nap on Summer Bay 威士忌特調" loading="lazy">
+              <figcaption>Nap on Summer Bay</figcaption>
+            </figure>
+            <figure class="card-work-item">
+              <img src="img/yu_work-02.jpg" alt="Barceló 蘭姆特調" loading="lazy">
+              <figcaption>Rum Signature</figcaption>
+            </figure>
+            <figure class="card-work-item">
+              <img src="img/yu_work-03.jpg" alt="金門高粱特調" loading="lazy">
+              <figcaption>Kaoliang Highball</figcaption>
+            </figure>
+            <figure class="card-work-item">
+              <img src="img/yu_work-04.jpg" alt="小玉招牌特調" loading="lazy">
+              <figcaption>Signature</figcaption>
+            </figure>
+            <figure class="card-work-item">
+              <img src="img/yu_work-05.jpg" alt="GIN MG 琴酒特調" loading="lazy">
+              <figcaption>Gin Signature</figcaption>
+            </figure>
+            <figure class="card-work-item">
+              <img src="img/yu_work-06.jpg" alt="茶與點心 Pairing" loading="lazy">
+              <figcaption>Tea Pairing</figcaption>
+            </figure>
+          </div>
+          <div class="card-works-dots" aria-label="作品頁碼"></div>
         </div>
       </div>
     </div>
@@ -1676,7 +1983,7 @@ footer a:hover { color: var(--text); }
       <div class="flow-node">
         <div class="flow-circle"><span class="flow-num">4</span></div>
         <h4 class="flow-title">你同意，預約成立</h4>
-        <p class="flow-desc">不收訂金，可 24hr 前免費取消</p>
+        <p class="flow-desc">不收訂金，可 48hr 前免費取消</p>
       </div>
 
       <div class="flow-node flow-node-final">
@@ -1736,11 +2043,89 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="payment-banner-perks">
       <span><span class="check">✓</span>服務後付款，零風險</span>
-      <span><span class="check">✓</span>24 小時前取消免費</span>
+      <span><span class="check">✓</span>48 小時前取消免費</span>
       <span><span class="check">✓</span>未來支援線上付款</span>
     </div>
   </div>
 </section>
+
+<!-- ===== CASE / 真實案例：報價、酒單、客人回饋（依問卷原文） ===== -->
+<section class="section-full reviews-section" id="case">
+  <div class="section-inner">
+    <h2 class="section-title">真實案例</h2>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-card-label">Quote</div>
+        <div class="case-card-title">本次報價</div>
+        <div class="quote-row">
+          <div>客製特調 6 款<small>事前設計，每款 5 杯，共 30 杯 · NT$1,000 / 款</small></div>
+          <div class="amt">NT$6,000</div>
+        </div>
+        <div class="quote-row">
+          <div>經典款<small>事前討論或現場材料足夠即可調製</small></div>
+          <div class="amt free">不另收費</div>
+        </div>
+        <div class="quote-row">
+          <div>調酒師服務費<small>含時薪、車馬費、服務費</small></div>
+          <div class="amt">NT$3,000</div>
+        </div>
+        <div class="quote-row">
+          <div>材料費<small>實報實銷</small></div>
+          <div class="amt">NT$1,385</div>
+        </div>
+        <div class="quote-total">
+          <span>本次總計</span>
+          <span class="num">NT$10,385</span>
+        </div>
+        <p class="case-note">以上為本次案例的實際費用，酒類由客人自備。每場派對會依人數、特調款數與需求另行報價。</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-label">Menu</div>
+        <div class="case-card-title">本次酒單</div>
+        <ol class="menu-list">
+          <li>Gin Fizz + 500 次咖啡</li>
+          <li>蘋果沙士</li>
+          <li>芋頭椰子<span class="menu-fav">★ 客人最愛</span></li>
+          <li>紫蘇焙茶</li>
+          <li>開心果蘭姆</li>
+          <li>京都餘燼</li>
+        </ol>
+        <p class="menu-classic">＋ 經典款依現場材料調製，不另收費</p>
+      </div>
+      <div class="case-card review-block">
+        <div class="case-card-label" style="text-align:left">Review</div>
+        <div class="case-card-title" style="text-align:left">客人回饋</div>
+        <div class="review-stars" aria-label="5 顆星">★★★★★</div>
+        <p class="review-quote">「感謝你們，辛苦了」</p>
+        <div class="review-meta">— 木木 · 2026 年 12 月</div>
+
+        <div class="review-stats">
+          <div class="review-stat">
+            <div class="review-stat-num">5<span> / 5</span></div>
+            <div class="review-stat-label">整體滿意度</div>
+          </div>
+          <div class="review-stat">
+            <div class="review-stat-num">5<span> / 5</span></div>
+            <div class="review-stat-label">酒單符合期待</div>
+          </div>
+          <div class="review-stat">
+            <div class="review-stat-num">5<span> / 5</span></div>
+            <div class="review-stat-label">調酒師現場服務<small>專業度・互動・準時・整潔</small></div>
+          </div>
+        </div>
+
+        <div class="review-highlights">
+          <span class="review-chip">最喜歡的特調<b>芋頭椰子</b></span>
+          <span class="review-chip">最滿意<b>酒單設計和現場互動</b></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
 <section class="section-full tutoring-section" id="tutoring">
   <div class="section-inner tutoring-inner">
@@ -1767,63 +2152,6 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
-<!-- ===== WHY CHOOSE SIPRO ===== -->
-<section class="section-full why-section" id="why">
-  <div class="section-inner">
-    <div class="section-tag">為什麼選擇 SiPro</div>
-    <h2 class="section-title">六個你選擇 SiPro 的<em>理由</em></h2>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.39 6.95L22 9.27l-5.5 4.73L18.18 22 12 17.77 5.82 22l1.68-7.99L2 9.27l7.61-.32L12 2z"/></svg>
-        </div>
-        <h3 class="why-title">國際得獎調酒師</h3>
-        <p class="why-desc">團隊調酒師擁有 City &amp; Guild 國際認證，並奪下 Bols、Bobby's Gin 等多項台灣冠軍，每一杯都是國際舞台檢驗過的水準。</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-        </div>
-        <h3 class="why-title">客製化專屬酒單</h3>
-        <p class="why-desc">根據活動主題、賓客喜好、預算規模，量身規劃專屬調酒菜單。從經典款到創意特調，都可依需求設計。</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-4l-2-3h-4l-2 3H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </div>
-        <h3 class="why-title">全套器材到府</h3>
-        <p class="why-desc">搖酒器、量杯、雕飾刀、玻璃杯具、冰桶等專業器材一應俱全，無需自備任何工具，您只要享受派對。</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3 class="why-title">零預付風險</h3>
-        <p class="why-desc">服務完成後現場結清，現金或匯款皆可。無需預付訂金，沒有資金風險，是您最安心的選擇。</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3 class="why-title">24 小時免費取消</h3>
-        <p class="why-desc">活動前 24 小時內取消完全免費，靈活應對行程變化。我們理解計畫總會有意外，給您最大彈性。</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <h3 class="why-title">大台北快速到府</h3>
-        <p class="why-desc">大台北地區為主要服務範圍，部分桃園地區可洽談。24 小時內回覆預約需求，遠距離地點歡迎來信討論。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section-full faq-section" id="faq">
   <div class="section-inner">
     <div class="section-tag">常見問題</div>
@@ -1835,7 +2163,7 @@ footer a:hover { color: var(--text); }
       </div>
       <div class="faq-item">
         <div class="faq-q">需要提前多久預約？</div>
-        <div class="faq-a">建議活動前 7 天預約，讓調酒師有足夠時間規劃菜單與採購。急單請直接 Email 聯繫我們，視調酒師狀況安排。</div>
+        <div class="faq-a">建議活動前 30 天預約，讓調酒師有足夠時間規劃菜單與採購。急單請直接 Email 聯繫我們，視調酒師狀況安排。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">器材需要我自己準備嗎？</div>
@@ -1844,18 +2172,6 @@ footer a:hover { color: var(--text); }
       <div class="faq-item">
         <div class="faq-q">酒要去哪裡買、買什麼？</div>
         <div class="faq-a">調酒師在確認預約後會提供專屬採購清單，你可以自行前往超市或酒專購買，也可以選擇讓調酒師陪同採購。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">如果需要取消怎麼辦？</div>
-        <div class="faq-a">活動開始前 24 小時取消完全免費，不收任何費用。請盡早通知我們以便調酒師重新安排行程。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">服務範圍在哪裡？</div>
-        <div class="faq-a">主要服務大台北地區（台北市、新北市），部分桃園地區可洽談。若您的地點較遠，歡迎填表詢問或寄信告知，我們會視調酒師行程盡力安排。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">調酒師的資格如何確認？</div>
-        <div class="faq-a">所有 SiPro 調酒師均經過資格審核與面談，網頁上的調酒師都附有完整經歷與獎項資訊可供查閱。</div>
       </div>
     </div>
   </div>
@@ -1894,6 +2210,61 @@ footer a:hover { color: var(--text); }
 </script>
 <!-- Cal element-click embed code ends -->
 
+<!-- ===== 調酒師作品自動輪播 ===== -->
+<script>
+  (function() {
+    var INTERVAL = 3500; // 每 3.5 秒換一頁
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.card-works').forEach(function(box) {
+      var track = box.querySelector('.card-works-grid');
+      var dotsBox = box.querySelector('.card-works-dots');
+      if (!track || !dotsBox) return;
+      var paused = false, resumeTimer, dots = [];
+
+      function pages() { return Math.max(1, Math.round(track.scrollWidth / track.clientWidth)); }
+      function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function go(i) {
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        track.scrollTo({ left: i * (track.clientWidth + gap), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      function build() {
+        dotsBox.innerHTML = ''; dots = [];
+        var n = pages();
+        dotsBox.style.visibility = n > 1 ? 'visible' : 'hidden';
+        for (var i = 0; i < n; i++) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', '第 ' + (i + 1) + ' 頁');
+          (function(k){ b.addEventListener('click', function(){ go(k); pause(); resumeLater(); }); })(i);
+          dotsBox.appendChild(b); dots.push(b);
+        }
+        update();
+      }
+      function update() {
+        var c = current();
+        dots.forEach(function(d, i){ d.classList.toggle('active', i === c); });
+      }
+      function pause() { paused = true; clearTimeout(resumeTimer); }
+      function resumeLater() { clearTimeout(resumeTimer); resumeTimer = setTimeout(function(){ paused = false; }, 4000); }
+
+      track.addEventListener('scroll', function(){ requestAnimationFrame(update); }, { passive: true });
+      box.addEventListener('mouseenter', pause);
+      box.addEventListener('mouseleave', resumeLater);
+      track.addEventListener('touchstart', pause, { passive: true });
+      track.addEventListener('touchend', resumeLater);
+      window.addEventListener('resize', build);
+      build();
+
+      if (reduce) return;
+      setInterval(function() {
+        var n = pages();
+        if (paused || document.hidden || n <= 1) return;
+        go((current() + 1) % n);
+      }, INTERVAL);
+    });
+  })();
+</script>
+
 <!-- ===== SCROLL REVEAL ANIMATIONS ===== -->
 <script>
   (function() {
@@ -1907,9 +2278,10 @@ footer a:hover { color: var(--text); }
       '.flow-intro',
       '.flow-node',
       '.bartender-card',
+      '.case-card',
+      '.review-block',
       '.pricing-grid .price-card',
       '.payment-banner',
-      '.why-grid .why-card',
       '.faq-item',
       '.tutoring-content',
       '.tutoring-price-card',
