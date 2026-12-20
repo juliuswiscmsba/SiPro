@@ -2072,36 +2072,50 @@ footer a:hover { color: var(--text); }
 }
 .pricing-more-link:hover { background: var(--purple-light); }
 
-/* ===== 酒類警語（菸酒管理法第 37 條）：固定在畫面底部，捲到哪裡都看得到 ===== */
+/* ===== 酒類警語（菸酒管理法第 37 條、施行細則第 11 條）：固定在畫面底部，高度 = 畫面 10%，字佔底色一半以上 ===== */
 .alcohol-warning {
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 99;
+  box-sizing: border-box;
+  height: calc(10vh + env(safe-area-inset-bottom, 0px));
+  height: calc(10dvh + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
   display: flex;
   align-items: center;
+  align-content: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 4px 22px;
-  padding: 10px var(--pad-x) calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--black);
+  row-gap: .08em;
+  padding: 0 12px env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(180deg, #221d45 0%, #15122b 100%);
   color: var(--white);
-  font-size: 15px;
+  font-family: 'DM Sans', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-size: min(5vh, calc((100vw - 24px) / 26));
   font-weight: 500;
-  letter-spacing: .12em;
-  line-height: 1.4;
+  letter-spacing: .14em;
+  line-height: 1.2;
   text-align: center;
-  border-top: 1px solid rgba(245,242,238,0.22);
+  border-top: 1px solid rgba(206,203,246,0.28);
+  box-shadow: 0 -10px 30px rgba(14,14,14,0.18), inset 0 1px 0 rgba(255,255,255,0.05);
 }
-.alcohol-warning .aw-icon {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.alcohol-warning { column-gap: 1.4em; }
+.alcohol-warning > span { white-space: nowrap; display: inline-flex; align-items: center; position: relative; }
+.alcohol-warning > span + span::before {
+  content: "";
+  position: absolute;
+  left: -.72em; top: 50%;
+  width: 1px; height: .9em;
+  transform: translateY(-50%);
+  background: rgba(206,203,246,0.7);
 }
-.alcohol-warning svg { flex: 0 0 auto; }
-body { padding-bottom: 46px; }
+.alcohol-warning > span.aw-linestart::before { display: none; }
+.alcohol-warning .aw-icon { gap: .32em; }
+.alcohol-warning svg { flex: 0 0 auto; width: 1.05em; height: 1.05em; }
+body { padding-bottom: calc(10vh + env(safe-area-inset-bottom, 0px)); padding-bottom: calc(10dvh + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 640px) {
-  .alcohol-warning { font-size: 12px; letter-spacing: .02em; gap: 2px 10px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
-  body { padding-bottom: 38px; }
+  .alcohol-warning { font-size: 5.6vw; letter-spacing: 0; column-gap: .8em; padding-left: 6px; padding-right: 6px; }
+  .alcohol-warning > span + span::before { left: -.42em; }
 }
 .cta-legal { margin-top: 10px; font-size: 13px; }
 </style>
@@ -2660,10 +2674,45 @@ body { padding-bottom: 46px; }
 </footer>
 
 <div class="alcohol-warning" role="note" aria-label="酒類警語">
-  <span class="aw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#E24B4A" stroke-width="2.2"/><path d="M5 19L19 5" stroke="#E24B4A" stroke-width="2.2"/><path d="M8.5 14.5h7l-1-3.5h-5l-1 3.5zM9.5 14.5v1.2M14.5 14.5v1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>禁止酒駕</span>
+  <span class="aw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.2" stroke="#F06A5F" stroke-width="1.8"/><path d="M4.9 19.1L19.1 4.9" stroke="#F06A5F" stroke-width="1.8" stroke-linecap="round"/><path d="M7.8 14.6h8.4l-1.1-3.6a1 1 0 0 0-.95-.7h-4.3a1 1 0 0 0-.95.7l-1.1 3.6zM8.9 14.6v1.4M15.1 14.6v1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>禁止酒駕</span>
   <span>飲酒過量，有害健康</span>
   <span>未滿 18 歲禁止飲酒</span>
 </div>
+<script id="aw-fit">
+/* 酒類警語：在 10% 高的警語區裡，把字放到最大（放得下為止），換行處不顯示分隔線 */
+(function () {
+  var bar = document.querySelector('.alcohol-warning');
+  if (!bar) return;
+  var parts = bar.querySelectorAll(':scope > span');
+  function marks() {
+    var top = null;
+    parts.forEach(function (s) {
+      s.classList.remove('aw-linestart');
+    });
+    parts.forEach(function (s, i) {
+      if (i > 0 && s.offsetTop > parts[i - 1].offsetTop + parts[i - 1].offsetHeight * 0.5) s.classList.add('aw-linestart');
+    });
+  }
+  function fits() {
+    marks();
+    return bar.scrollHeight <= bar.clientHeight + 1 && bar.scrollWidth <= bar.clientWidth + 1;
+  }
+  function fit() {
+    bar.style.fontSize = '';
+    var h = bar.clientHeight, f = Math.floor(h * 0.6);
+    for (; f > 10; f--) {
+      bar.style.fontSize = f + 'px';
+      if (fits()) break;
+    }
+    if (f > 10 && (bar.scrollHeight > bar.clientHeight || bar.scrollWidth > bar.clientWidth)) { bar.style.fontSize = (f - 1) + 'px'; marks(); }
+    document.body.style.paddingBottom = bar.offsetHeight + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
 
 <!-- Cal element-click embed code begins -->
 <script type="text/javascript">
