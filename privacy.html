@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隱私權政策｜SiPro 到府調酒</title>
+<meta name="description" content="SiPro 到府調酒隱私權政策：說明預約與調酒師報名時蒐集的個人資料、使用目的、保存期間、Cookie 與網站分析，以及你依個資法可行使的權利。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://siprobar.com/privacy">
+<!-- Favicon：Google 搜尋結果和瀏覽器分頁的小圖示 -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#534AB7">
+
+
+<!-- ===== Google Analytics 4 =====
+     拿到 GA4 評估 ID（G- 開頭）後，把下一行的 G-XXXXXXXXXX 換成你的 ID。
+     index.html 和 pricing.html 都要換。ID 還是 G-XXXXXXXXXX 時，這段不會載入任何東西。 -->
+<script>
+  window.SIPRO_GA_ID = 'G-5CVGNG71W4';
+  (function (id) {
+    if (!/^G-[A-Z0-9]+$/.test(id) || id === 'G-XXXXXXXXXX') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id);
+  })(window.SIPRO_GA_ID);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0e0e0e;
+  --white: #f5f2ee;
+  --cream: #ede9e3;
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-soft: #CECBF6;
+  --green: #1D9E75;
+  --green-light: #E1F5EE;
+  --gold: #BA7517;
+  --gold-light: #FAEEDA;
+  --text: #0e0e0e;
+  --text-muted: #6b6864;
+  --text-light: #a3a09b;
+  --border: rgba(14,14,14,0.08);
+  --max-content: 1200px;
+  --pad-x: clamp(20px, 6vw, 80px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 84px; }
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Cormorant Garamond 預設是高低不一的舊式數字，統一改成等高數字 */
+  font-variant-numeric: lining-nums;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--pad-x);
+  background: rgba(245,242,238,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--purple); }
+.nav-logo sup {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: super;
+  margin-left: 2px;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a[href^="#"] { position: relative; }
+.nav-links a.active { color: var(--purple); }
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--purple);
+}
+.nav-tabs { display: none; }
+.nav-cta {
+  background: var(--text);
+  color: var(--white) !important;
+  padding: 10px 22px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .2s, transform .15s;
+}
+.nav-cta:hover { background: var(--purple); transform: translateY(-1px); }
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: 116px; }
+  nav { padding: 12px 20px 0; flex-wrap: wrap; }
+  .nav-links { gap: 0; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .nav-cta { padding: 9px 18px; font-size: 13px; }
+  .nav-tabs {
+    display: flex;
+    order: 3;
+    width: calc(100% + 40px);
+    margin: 10px -20px 0;
+    padding: 0 20px;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs a {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 8px 0 10px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-tabs a.active { color: var(--purple); border-bottom-color: var(--purple); }
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: clamp(60px, 9vw, 110px) var(--pad-x);
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+.section-full {
+  padding: clamp(60px, 9vw, 110px) var(--pad-x);
+}
+.section-full > .section-inner {
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+.section-tag {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1px;
+  max-width: 640px;
+}
+.section-title em {
+  font-style: normal;
+  color: var(--purple);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+footer a {
+  color: var(--text-muted);
+  transition: color .2s;
+}
+footer a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  footer { justify-content: center; text-align: center; font-size: 12px; }
+}
+
+/* ===== UTILS ===== */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ===== 法律頁面（隱私權政策、預約須知） ===== */
+.legal-page { padding: 130px var(--pad-x) 80px; }
+.legal-inner { max-width: 820px; margin: 0 auto; }
+.breadcrumb { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+.breadcrumb a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+.legal-page h1 {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 600; line-height: 1.1; letter-spacing: -1px;
+}
+.legal-page h1 em { font-style: normal; color: var(--purple); }
+.page-updated { margin-top: 14px; font-size: 13px; color: var(--text-light); }
+.legal-lead { margin-top: 24px; font-size: 17px; line-height: 1.85; }
+.legal-lead b { font-weight: 500; color: var(--purple); }
+.legal-toc {
+  margin-top: 36px; padding: 22px 26px; background: var(--cream); border-radius: 16px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px;
+}
+.legal-toc a { font-size: 14px; color: var(--text-muted); transition: color .2s; }
+.legal-toc a:hover { color: var(--purple); }
+.legal-page section { margin-top: 44px; scroll-margin-top: 100px; }
+.legal-page h2 { font-size: 20px; font-weight: 500; letter-spacing: -.2px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.legal-page p, .legal-page li { font-size: 15px; line-height: 1.85; color: #33312e; }
+.legal-page p + p { margin-top: 10px; }
+.legal-page ul, .legal-page ol { padding-left: 22px; display: grid; gap: 8px; }
+.legal-page ul + p, .legal-page ol + p, .legal-page p + ul { margin-top: 12px; }
+.legal-page li b { font-weight: 500; color: var(--text); }
+.legal-page section a, .legal-see a { color: var(--purple); text-decoration: underline; text-underline-offset: 2px; }
+.legal-see { margin-top: 18px; }
+.legal-cta { margin-top: 56px; text-align: center; }
+.legal-cta .nav-cta { display: inline-block; padding: 14px 30px; font-size: 15px; }
+@media (max-width: 640px) {
+  .legal-page { padding-top: 140px; }
+  .legal-toc { grid-template-columns: 1fr; }
+}
+
+
+/* ===== 酒類警語（菸酒管理法第 37 條）：固定在畫面底部，捲到哪裡都看得到 ===== */
+.alcohol-warning {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding: 10px var(--pad-x) calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--black);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-align: center;
+  border-top: 1px solid rgba(245,242,238,0.22);
+}
+.alcohol-warning .aw-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.alcohol-warning svg { flex: 0 0 auto; }
+body { padding-bottom: 46px; }
+@media (max-width: 640px) {
+  .alcohol-warning { font-size: 12px; letter-spacing: .02em; gap: 2px 10px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: 38px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Si<span>Pro</span><sup></sup></a>
+  <div class="nav-links">
+    <a href="/#scenarios">適合場合</a>
+    <a href="/#bartenders">調酒師</a>
+    <a href="/#flow">預約流程</a>
+    <a href="/pricing">收費</a>
+    <a href="/#case">真實案例</a>
+    <a href="/#tutoring">家教</a>
+    <a href="/#faq">常見問題</a>
+    <a href="https://docs.google.com/forms/d/1vgNSUBKDCVEzarxXT2ssC7Zu1NKC98_5A5E573F1bps/viewform" target="_blank" rel="noopener">調酒師加入</a>
+    <a data-cal-namespace="bartending-service" data-cal-link="sipro-vxzubi/bartending-service" data-cal-config='{"layout":"month_view"}' style="cursor:pointer" class="nav-cta">立即預約</a>
+  </div>
+  <div class="nav-tabs" aria-label="頁面分段">
+    <a href="/#scenarios">場合</a>
+    <a href="/#bartenders">調酒師</a>
+    <a href="/#flow">流程</a>
+    <a href="/pricing">收費</a>
+    <a href="/#case">案例</a>
+    <a href="/#tutoring">家教</a>
+    <a href="/#faq">FAQ</a>
+  </div>
+</nav>
+
+
+<main class="legal-page">
+  <div class="legal-inner">
+    <p class="breadcrumb"><a href="/">SiPro 首頁</a> / 隱私權政策</p>
+    <div class="section-tag">Privacy Policy</div>
+    <h1>隱私權<em>政策</em></h1>
+    <p class="page-updated">生效日期：2026 年 12 月 20 日</p>
+    <p class="legal-lead">SiPro 重視你的隱私。這份政策依《個人資料保護法》說明我們會蒐集哪些個人資料、為什麼蒐集、怎麼使用與保管，以及你可以行使的權利。使用本網站、預約服務或報名成為合作調酒師，即表示你已閱讀並了解本政策。</p>
+
+    <div class="legal-toc" role="navigation" aria-label="本頁目錄">
+      <a href="#who">一、誰在蒐集資料</a>
+      <a href="#what">二、蒐集哪些資料</a>
+      <a href="#why">三、使用目的</a>
+      <a href="#share">四、資料會交給誰</a>
+      <a href="#keep">五、保存期間與地區</a>
+      <a href="#cookie">六、Cookie 與網站分析</a>
+      <a href="#rights">七、你的權利</a>
+      <a href="#security">八、資料安全</a>
+      <a href="#minor">九、未成年人</a>
+      <a href="#change">十、政策修訂與聯絡方式</a>
+    </div>
+
+    <section id="who">
+      <h2>一、誰在蒐集資料</h2>
+      <p>本網站 siprobar.com 由 SiPro 經營（個人經營，非公司或商號）。關於個人資料的任何問題，請寄信至 <a href="mailto:sipro0530@gmail.com">sipro0530@gmail.com</a>。</p>
+    </section>
+
+    <section id="what">
+      <h2>二、蒐集哪些資料</h2>
+      <ul>
+        <li><b>預約到府調酒或調酒家教時：</b>姓名、Email、電話、活動地址或上課地點、活動日期與時段、人數、場合、口味偏好、過敏或飲食限制，以及你在表單、Email 或 LINE 中主動提供的其他內容。</li>
+        <li><b>報名成為合作調酒師時：</b>姓名、聯絡方式、經歷、證照、作品照片與社群帳號等你在報名表填寫的資料。</li>
+        <li><b>瀏覽網站時：</b>透過 Google Analytics 自動記錄的使用資訊，例如瀏覽的頁面、點擊的按鈕、裝置與瀏覽器類型、大略地區（城市層級）。這些資料不會直接識別你的身分。</li>
+      </ul>
+      <p>過敏或飲食限制屬於健康相關資訊，只會用來準備安全的飲品，並只告知負責該場服務的調酒師。</p>
+    </section>
+
+    <section id="why">
+      <h2>三、使用目的</h2>
+      <p>我們蒐集個人資料的特定目的為：契約、類似契約或其他法律關係事務（069）、消費者與客戶管理與服務（090），以及經你同意後的行銷（040）。具體來說：</p>
+      <ul>
+        <li>確認預約、安排調酒師、提供報價、聯繫服務細節與收款。</li>
+        <li>處理取消、改期、客訴與售後問題。</li>
+        <li>審核調酒師報名與後續合作聯繫。</li>
+        <li>分析網站使用情形，改善網站內容與預約流程。</li>
+        <li>經你同意後，寄送優惠或活動消息。你可以隨時要求停止。</li>
+      </ul>
+      <p>如果你不提供預約所需的姓名、聯絡方式與活動地址，我們將無法為你安排服務。</p>
+    </section>
+
+    <section id="share">
+      <h2>四、資料會交給誰</h2>
+      <p>我們不會出售或出租你的個人資料。只有在下列情況，資料會提供給第三方：</p>
+      <ul>
+        <li><b>負責該場服務的調酒師：</b>會取得你的姓名、電話、活動地址、時間與需求，僅用於這次服務。</li>
+        <li><b>我們使用的服務商：</b>預約系統 Cal.com、Google 表單與 Gmail（表單與通信）、Google Analytics（網站分析）、LINE（通訊）。這些服務商依各自的隱私權政策處理資料，伺服器可能位於台灣以外地區。</li>
+        <li><b>依法須提供時：</b>例如司法機關或主管機關依法要求。</li>
+      </ul>
+    </section>
+
+    <section id="keep">
+      <h2>五、保存期間與地區</h2>
+      <ul>
+        <li><b>期間：</b>預約與服務資料保存到服務完成後 2 年；未錄取的調酒師報名資料保存 1 年。法令另有規定保存期間的，依其規定。期限屆滿後我們會刪除或匿名化。</li>
+        <li><b>地區：</b>台灣，以及上述服務商伺服器所在地區。</li>
+        <li><b>對象：</b>SiPro、負責服務的調酒師，以及第四點所列的服務商。</li>
+        <li><b>方式：</b>以電子或書面方式，在上述目的範圍內使用。</li>
+      </ul>
+    </section>
+
+    <section id="cookie">
+      <h2>六、Cookie 與網站分析</h2>
+      <p>本網站使用 Google Analytics 4 統計流量，它會在你的瀏覽器存放 Cookie。預約視窗由 Cal.com 提供，也可能使用 Cookie 讓預約正常運作。你可以在瀏覽器設定中封鎖或刪除 Cookie，或安裝 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 停用外掛程式</a>；封鎖 Cookie 不影響你瀏覽網站，但預約功能可能無法正常使用。</p>
+    </section>
+
+    <section id="rights">
+      <h2>七、你的權利</h2>
+      <p>依《個人資料保護法》第 3 條，你可以就你的個人資料：</p>
+      <ul>
+        <li>查詢或請求閱覽</li>
+        <li>請求製給複製本</li>
+        <li>請求補充或更正</li>
+        <li>請求停止蒐集、處理或利用</li>
+        <li>請求刪除</li>
+      </ul>
+      <p>請寄信至 <a href="mailto:sipro0530@gmail.com">sipro0530@gmail.com</a>，並說明你的需求。我們會在確認身分後 15 天內回覆。依法須保存的資料（例如尚未結清的帳務紀錄），可能無法立即刪除，我們會在回覆中說明原因。</p>
+    </section>
+
+    <section id="security">
+      <h2>八、資料安全</h2>
+      <p>我們只讓提供服務所需的人取得你的資料，並要求合作調酒師僅將資料用於該場服務，不得另作他用或外流。如果發生資料外洩，我們會盡快通知受影響的人，並說明處理方式。</p>
+    </section>
+
+    <section id="minor">
+      <h2>九、未成年人</h2>
+      <p>SiPro 的到府調酒服務涉及酒類，僅接受年滿 18 歲的人預約，也不會在知情的情況下蒐集未滿 18 歲者的個人資料。</p>
+    </section>
+
+    <section id="change">
+      <h2>十、政策修訂與聯絡方式</h2>
+      <p>我們可能因法令或服務內容變更而修訂本政策，修訂後會更新本頁上方的生效日期。有任何問題，歡迎寄信至 <a href="mailto:sipro0530@gmail.com">sipro0530@gmail.com</a>。</p>
+      <p class="legal-see">預約相關的權利義務，請看<a href="/terms">預約須知與服務條款</a>。</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>Si<strong style="color:var(--purple);font-weight:500">Pro</strong> · Sip Like a Pro</span>
+  <span><a href="/">SiPro 到府調酒首頁</a> · <a href="/pricing">收費說明</a> · <a href="/terms">預約須知</a> · <a href="/privacy">隱私權政策</a> · 聯絡我們：<a href="mailto:sipro0530@gmail.com">sipro0530@gmail.com</a></span>
+  <span>© 2026 SiPro · Taipei</span>
+</footer>
+
+<div class="alcohol-warning" role="note" aria-label="酒類警語">
+  <span class="aw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#E24B4A" stroke-width="2.2"/><path d="M5 19L19 5" stroke="#E24B4A" stroke-width="2.2"/><path d="M8.5 14.5h7l-1-3.5h-5l-1 3.5zM9.5 14.5v1.2M14.5 14.5v1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>禁止酒駕</span>
+  <span>飲酒過量，有害健康</span>
+  <span>未滿 18 歲禁止飲酒</span>
+</div>
+
+<!-- Cal element-click embed code begins -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "bartending-service", {origin:"https://app.cal.com"});
+  Cal.ns["bartending-service"]("ui", {
+    "cssVarsPerTheme":{"light":{"cal-brand":"#534AB7"}},
+    "hideEventTypeDetails":false,
+    "layout":"month_view"
+  });
+</script>
+<!-- Cal element-click embed code ends -->
+
+<!-- ===== GA4 事件：預約按鈕、家教表單、Email 點擊 =====
+     立即預約是 Cal.com 彈出視窗，不是外連，所以用程式送 booking_click。
+     在 Cal 完成預約時另外送 booking_complete。 -->
+<script>
+  (function () {
+    function send(name, params) { if (window.gtag) window.gtag('event', name, params || {}); }
+    function where(el) {
+      var sec = el.closest('section, nav, footer');
+      if (!sec) return 'other';
+      if (sec.tagName === 'NAV') return 'nav';
+      if (sec.tagName === 'FOOTER') return 'footer';
+      return sec.id || (sec.classList.contains('cta-section') ? 'cta' : sec.classList.contains('hero') ? 'hero' : sec.className.split(' ')[0]);
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-cal-link], a[href]');
+      if (!el) return;
+      var p = { link_location: where(el), page_path: location.pathname };
+      var href = el.getAttribute('href') || '';
+      if (el.hasAttribute('data-cal-link')) send('booking_click', p);
+      else if (href.indexOf('1FAIpQLSdfXEBHbp7bGjyPKozMUAg0jkqVbPVur_ItKC5VEpDkzNxrMA') > -1) send('tutoring_click', p);
+      else if (href.indexOf('1vgNSUBKDCVEzarxXT2ssC7Zu1NKC98_5A5E573F1bps') > -1) send('bartender_join_click', p);
+      else if (href.indexOf('mailto:') === 0) send('email_click', p);
+    });
+    if (window.Cal && Cal.ns && Cal.ns['bartending-service']) {
+      Cal.ns['bartending-service']('on', {
+        action: 'bookingSuccessfulV2',
+        callback: function () { send('booking_complete', { page_path: location.pathname }); }
+      });
+    }
+  })();
+</script>
+
+
+
+</body>
+</html>
